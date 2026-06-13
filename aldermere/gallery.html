@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Aldermere House</title>
+  <meta name="description" content="A look around Aldermere House — rooms, courtyard, and common areas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .gallery-item{
+      background: linear-gradient(135deg, var(--g1) 0%, var(--g2) 60%, var(--g3) 100%);
+      display:flex;
+      align-items:flex-end;
+      padding: 20px;
+    }
+    .gallery-item span{
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,253,249,0.85);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="index.html" class="brand"><span class="mark">Aldermere</span> House</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms &amp; suites</a>
+        <a href="amenities.html">Amenities</a>
+        <a href="gallery.html" class="current">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="booking.html" class="nav-cta">Book a stay</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="wrap">
+      <span class="eyebrow">A look around</span>
+      <h1>Gallery</h1>
+      <p class="lede" style="margin-top:16px;">Some corners of the house — the courtyard, the rooms, the staircase that's been repainted the same green since 1958.</p>
+    </div>
+  </div>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="gallery-grid reveal">
+        <div class="gallery-item tall" style="--g1:#4a3c2e; --g2:#2e2620; --g3:#1B1F1C;"><span>Courtyard at dusk</span></div>
+        <div class="gallery-item" style="--g1:#6b5a42; --g2:#3D4A3A; --g3:#1B1F1C;"><span>The Library Suite</span></div>
+        <div class="gallery-item" style="--g1:#A98B5D; --g2:#4a3c2e; --g3:#1B1F1C;"><span>Breakfast room</span></div>
+        <div class="gallery-item" style="--g1:#3D4A3A; --g2:#1B1F1C; --g3:#2e2620;"><span>Rooftop terrace</span></div>
+        <div class="gallery-item tall" style="--g1:#8C5A45; --g2:#4a3c2e; --g3:#1B1F1C;"><span>The Garden Room</span></div>
+        <div class="gallery-item" style="--g1:#4a3c2e; --g2:#8C5A45; --g3:#2e2620;"><span>Staircase, second floor</span></div>
+        <div class="gallery-item" style="--g1:#1B1F1C; --g2:#3D4A3A; --g3:#A98B5D;"><span>Reading corner</span></div>
+        <div class="gallery-item" style="--g1:#2e2620; --g2:#4a3c2e; --g3:#A98B5D;"><span>Front entrance</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">Aldermere House</div>
+          <p style="max-width:32ch; font-size:0.9rem;">A twelve-room hotel in a 1932 townhouse, six blocks from the harbour.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="rooms.html">Rooms &amp; suites</a>
+          <a href="amenities.html">Amenities</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+        <div>
+          <h4>Stay</h4>
+          <a href="booking.html">Book a room</a>
+          <a href="contact.html">Contact the desk</a>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <a href="contact.html">14 Harbour Lane</a>
+          <a href="tel:+6321234567">+63 2 1234 567</a>
+          <a href="mailto:stay@aldermerehouse.example">stay@aldermerehouse.example</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aldermere House</span>
+        <span>14 Harbour Lane &middot; Open every day</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

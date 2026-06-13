@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Stay — Aldermere House</title>
+  <meta name="description" content="Check availability and book a room at Aldermere House." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="index.html" class="brand"><span class="mark">Aldermere</span> House</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms &amp; suites</a>
+        <a href="amenities.html">Amenities</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="booking.html" class="nav-cta">Book a stay</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="wrap">
+      <span class="eyebrow">Reservations</span>
+      <h1>Book a stay</h1>
+      <p class="lede" style="margin-top:16px;">Choose your dates, pick a room, and confirm — you'll get a reference number to bring with you, no account required.</p>
+    </div>
+  </div>
+
+  <section class="section-tight">
+    <div class="wrap">
+
+      <div class="steps" id="steps">
+        <div class="step active" data-step="1">01 — Dates &amp; guests</div>
+        <div class="step" data-step="2">02 — Choose a room</div>
+        <div class="step" data-step="3">03 — Your details</div>
+      </div>
+
+      <div class="booking-layout" id="booking-layout">
+        <div>
+
+          <!-- STEP 1 -->
+          <div class="form-card" id="step-1">
+            <h3 style="margin-bottom:24px;">When are you staying?</h3>
+            <div class="form-row">
+              <div class="field">
+                <label for="checkin">Arrival date</label>
+                <input type="date" id="checkin" required />
+              </div>
+              <div class="field">
+                <label for="checkout">Departure date</label>
+                <input type="date" id="checkout" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="guests">Guests</label>
+                <select id="guests">
+                  <option value="1">1 guest</option>
+                  <option value="2" selected>2 guests</option>
+                  <option value="3">3 guests</option>
+                  <option value="4">4 guests</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="category">Room type</label>
+                <select id="category">
+                  <option value="all">Any room</option>
+                  <option value="classic">Classic rooms</option>
+                  <option value="suite">Suites</option>
+                </select>
+              </div>
+            </div>
+            <p class="form-msg error hidden" id="step1-msg"></p>
+            <div style="margin-top:8px;">
+              <button class="btn btn-solid" id="to-step-2">Continue to room selection</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="form-card hidden" id="step-2">
+            <h3 style="margin-bottom:24px;">Choose your room</h3>
+            <div class="room-pick" id="room-pick"></div>
+            <p class="form-msg error hidden" id="step2-msg"></p>
+            <div style="margin-top:8px; display:flex; gap:12px;">
+              <button class="btn" id="back-to-1">Back</button>
+              <button class="btn btn-solid" id="to-step-3">Continue to your details</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="form-card hidden" id="step-3">
+            <h3 style="margin-bottom:24px;">Your details</h3>
+            <div class="form-row">
+              <div class="field">
+                <label for="full-name">Full name</label>
+                <input type="text" id="full-name" placeholder="e.g. Marisol Tan" required />
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input type="email" id="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="phone">Phone number</label>
+                <input type="tel" id="phone" placeholder="e.g. 0917 123 4567" required />
+              </div>
+              <div class="field">
+                <label for="arrival-time">Estimated arrival time</label>
+                <select id="arrival-time">
+                  <option>Before 2pm</option>
+                  <option selected>2pm – 6pm</option>
+                  <option>6pm – 10pm</option>
+                  <option>After 10pm</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row single">
+              <div class="field">
+                <label for="requests">Special requests (optional)</label>
+                <textarea id="requests" placeholder="Dietary needs, accessibility, occasion, anything else we should know"></textarea>
+              </div>
+            </div>
+            <p class="form-msg error hidden" id="step3-msg"></p>
+            <div style="margin-top:8px; display:flex; gap:12px;">
+              <button class="btn" id="back-to-2">Back</button>
+              <button class="btn btn-brass" id="confirm-booking">Confirm reservation</button>
+            </div>
+          </div>
+
+          <!-- CONFIRMATION -->
+          <div class="confirmation hidden" id="confirmation">
+            <span class="glyph">&#10003;</span>
+            <h2>Reservation confirmed</h2>
+            <p class="lede" style="margin:16px auto 0;">We've held your room. Bring this reference with you when you arrive — no need to print it.</p>
+            <div class="ref" id="ref-number"></div>
+            <p style="font-size:0.9rem; color:rgba(27,31,28,0.6); max-width:42ch; margin:0 auto;" id="confirmation-detail"></p>
+            <div style="margin-top:32px;">
+              <a href="index.html" class="btn">Return home</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="summary-card" id="summary-card">
+          <h3>Your stay</h3>
+          <div class="summary-row"><span>Arrival</span><span id="sum-checkin">—</span></div>
+          <div class="summary-row"><span>Departure</span><span id="sum-checkout">—</span></div>
+          <div class="summary-row"><span>Nights</span><span id="sum-nights">—</span></div>
+          <div class="summary-row"><span>Guests</span><span id="sum-guests">—</span></div>
+          <div class="summary-row"><span>Room</span><span id="sum-room">—</span></div>
+          <div class="summary-row"><span>Rate per night</span><span id="sum-rate">—</span></div>
+          <div class="summary-total"><span>Total</span><span id="sum-total">—</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">Aldermere House</div>
+          <p style="max-width:32ch; font-size:0.9rem;">A twelve-room hotel in a 1932 townhouse, six blocks from the harbour.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="rooms.html">Rooms &amp; suites</a>
+          <a href="amenities.html">Amenities</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+        <div>
+          <h4>Stay</h4>
+          <a href="booking.html">Book a room</a>
+          <a href="contact.html">Contact the desk</a>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <a href="contact.html">14 Harbour Lane</a>
+          <a href="tel:+6321234567">+63 2 1234 567</a>
+          <a href="mailto:stay@aldermerehouse.example">stay@aldermerehouse.example</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aldermere House</span>
+        <span>14 Harbour Lane &middot; Open every day</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/rooms-data.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+
+      const checkinEl = document.getElementById('checkin');
+      const checkoutEl = document.getElementById('checkout');
+      const guestsEl = document.getElementById('guests');
+      const categoryEl = document.getElementById('category');
+
+      // Defaults
+      const today = new Date();
+      const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate()+1);
+      const dayAfter = new Date(today); dayAfter.setDate(dayAfter.getDate()+2);
+      const fmt = d => d.toISOString().slice(0,10);
+
+      checkinEl.value = params.get('checkin') || fmt(tomorrow);
+      checkoutEl.value = params.get('checkout') || fmt(dayAfter);
+      checkinEl.min = fmt(today);
+      checkoutEl.min = fmt(tomorrow);
+
+      if (params.get('guests')) {
+        const g = params.get('guests').match(/\d/);
+        if (g) guestsEl.value = g[0];
+      }
+      if (params.get('category')) categoryEl.value = params.get('category');
+
+      let state = {
+        checkin: checkinEl.value,
+        checkout: checkoutEl.value,
+        guests: guestsEl.value,
+        category: categoryEl.value,
+        room: null,
+        nights: 0
+      };
+
+      const preselectRoomId = params.get('room');
+
+      function nightsBetween(ci, co) {
+        const a = new Date(ci), b = new Date(co);
+        const diff = Math.round((b - a) / (1000*60*60*24));
+        return diff > 0 ? diff : 0;
+      }
+
+      function formatDateLabel(value) {
+        if (!value) return '—';
+        const d = new Date(value);
+        return d.toLocaleDateString('en-PH', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
+      }
+
+      function updateSummary() {
+        document.getElementById('sum-checkin').textContent = formatDateLabel(state.checkin);
+        document.getElementById('sum-checkout').textContent = formatDateLabel(state.checkout);
+        document.getElementById('sum-nights').textContent = state.nights > 0 ? state.nights + (state.nights === 1 ? ' night' : ' nights') : '—';
+        document.getElementById('sum-guests').textContent = state.guests + (state.guests === '1' ? ' guest' : ' guests');
+
+        if (state.room) {
+          document.getElementById('sum-room').textContent = state.room.name + ' (Room ' + state.room.number + ')';
+          document.getElementById('sum-rate').textContent = aldermereFormatPrice(state.room.price);
+          const total = state.nights > 0 ? state.room.price * state.nights : 0;
+          document.getElementById('sum-total').textContent = total > 0 ? aldermereFormatPrice(total) : '—';
+        } else {
+          document.getElementById('sum-room').textContent = '—';
+          document.getElementById('sum-rate').textContent = '—';
+          document.getElementById('sum-total').textContent = '—';
+        }
+      }
+
+      function setStep(n) {
+        [1,2,3].forEach(i => {
+          document.getElementById('step-' + i).classList.toggle('hidden', i !== n);
+          const stepEl = document.querySelector('.step[data-step="' + i + '"]');
+          stepEl.classList.toggle('active', i === n);
+          stepEl.classList.toggle('done', i < n);
+        });
+      }
+
+      // STEP 1 -> 2
+      document.getElementById('to-step-2').addEventListener('click', () => {
+        state.checkin = checkinEl.value;
+        state.checkout = checkoutEl.value;
+        state.guests = guestsEl.value;
+        state.category = categoryEl.value;
+        state.nights = nightsBetween(state.checkin, state.checkout);
+
+        const msg = document.getElementById('step1-msg');
+        if (!state.checkin || !state.checkout) {
+          msg.textContent = 'Choose both an arrival and departure date.';
+          msg.classList.remove('hidden');
+          return;
+        }
+        if (state.nights <= 0) {
+          msg.textContent = 'Departure must be after arrival.';
+          msg.classList.remove('hidden');
+          return;
+        }
+        msg.classList.add('hidden');
+
+        renderRoomPicker();
+        updateSummary();
+        setStep(2);
+      });
+
+      function renderRoomPicker() {
+        const pick = document.getElementById('room-pick');
+        const minOcc = parseInt(state.guests, 10);
+        let rooms = ALDERMERE_ROOMS.filter(r =>
+          (state.category === 'all' || r.category === state.category) &&
+          r.occupancy >= minOcc
+        );
+
+        if (rooms.length === 0) {
+          pick.innerHTML = '<p style="font-size:0.9rem; color:rgba(27,31,28,0.6);">No rooms of that type sleep ' + state.guests + ' or more guests. Try a different room type or fewer guests.</p>';
+          return;
+        }
+
+        pick.innerHTML = rooms.map(r => `
+          <label class="room-pick-option">
+            <span style="display:flex; align-items:center;">
+              <input type="radio" name="room-choice" value="${r.id}" ${preselectRoomId === r.id ? 'checked' : ''} />
+              <span>
+                <span class="rp-name">${r.name}</span> &mdash; Room ${r.number}<br/>
+                <span class="rp-meta">${r.size} &middot; ${r.bed} &middot; sleeps ${r.occupancy}</span>
+              </span>
+            </span>
+            <span class="rp-price">${aldermereFormatPrice(r.price)}<span style="font-size:0.7rem; color:rgba(27,31,28,0.5); display:block; text-align:right;">per night</span></span>
+          </label>
+        `).join('');
+
+        // pre-select from query param if it exists and matches a rendered room
+        const preChecked = pick.querySelector('input[name="room-choice"]:checked');
+        if (preChecked) {
+          state.room = ALDERMERE_ROOMS.find(r => r.id === preChecked.value);
+        } else {
+          state.room = null;
+        }
+
+        pick.querySelectorAll('input[name="room-choice"]').forEach(input => {
+          input.addEventListener('change', () => {
+            state.room = ALDERMERE_ROOMS.find(r => r.id === input.value);
+            updateSummary();
+          });
+        });
+
+        updateSummary();
+      }
+
+      // STEP 2 -> back to 1
+      document.getElementById('back-to-1').addEventListener('click', () => setStep(1));
+
+      // STEP 2 -> 3
+      document.getElementById('to-step-3').addEventListener('click', () => {
+        const msg = document.getElementById('step2-msg');
+        if (!state.room) {
+          msg.textContent = 'Select a room to continue.';
+          msg.classList.remove('hidden');
+          return;
+        }
+        msg.classList.add('hidden');
+        setStep(3);
+      });
+
+      // STEP 3 -> back to 2
+      document.getElementById('back-to-2').addEventListener('click', () => setStep(2));
+
+      // CONFIRM
+      document.getElementById('confirm-booking').addEventListener('click', () => {
+        const msg = document.getElementById('step3-msg');
+        const name = document.getElementById('full-name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+
+        if (!name || !email || !phone) {
+          msg.textContent = 'Fill in your name, email, and phone number to confirm.';
+          msg.classList.remove('hidden');
+          return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+          msg.textContent = 'Enter a valid email address.';
+          msg.classList.remove('hidden');
+          return;
+        }
+        msg.classList.add('hidden');
+
+        // Generate reference
+        const ref = 'ALD-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('ref-number').textContent = ref;
+
+        const total = state.room.price * state.nights;
+        document.getElementById('confirmation-detail').textContent =
+          name + ', your ' + state.nights + '-night stay in ' + state.room.name +
+          ' (Room ' + state.room.number + ') from ' + formatDateLabel(state.checkin) +
+          ' to ' + formatDateLabel(state.checkout) + ' comes to ' + aldermereFormatPrice(total) +
+          '. A confirmation has been sent to ' + email + '.';
+
+        document.getElementById('booking-layout').classList.add('hidden');
+        document.getElementById('steps').classList.add('hidden');
+        document.getElementById('confirmation').classList.remove('hidden');
+      });
+
+      // Initial render if room param present
+      if (preselectRoomId) {
+        state.nights = nightsBetween(state.checkin, state.checkout);
+        const r = ALDERMERE_ROOMS.find(r => r.id === preselectRoomId);
+        if (r) {
+          state.category = r.category;
+          categoryEl.value = r.category;
+        }
+      }
+
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>

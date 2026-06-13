@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aldermere House — Boutique Hotel</title>
+  <meta name="description" content="A twelve-room hotel in a 1932 townhouse, six blocks from the harbour. Book your stay at Aldermere House." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="index.html" class="brand"><span class="mark">Aldermere</span> House</a>
+      <nav class="nav-links">
+        <a href="index.html" class="current">Home</a>
+        <a href="rooms.html">Rooms &amp; suites</a>
+        <a href="amenities.html">Amenities</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="booking.html" class="nav-cta">Book a stay</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-content">
+      <span class="eyebrow">Twelve rooms · est. 1932 · six blocks from the harbour</span>
+      <h1>A quiet townhouse hotel, kept exactly as it should be.</h1>
+      <p class="lede">Aldermere House has held twelve rooms above a quiet street since 1932. No more were ever added — there was never a reason to.</p>
+      <div class="hero-actions">
+        <a href="booking.html" class="btn btn-solid">Check availability</a>
+        <a href="rooms.html" class="btn">View rooms &amp; suites</a>
+      </div>
+
+      <form class="booking-bar" action="booking.html" method="get">
+        <div class="booking-field">
+          <label for="hero-checkin">Arrive</label>
+          <input type="date" id="hero-checkin" name="checkin" />
+        </div>
+        <div class="booking-field">
+          <label for="hero-checkout">Depart</label>
+          <input type="date" id="hero-checkout" name="checkout" />
+        </div>
+        <div class="booking-field">
+          <label for="hero-guests">Guests</label>
+          <select id="hero-guests" name="guests">
+            <option>1 guest</option>
+            <option selected>2 guests</option>
+            <option>3 guests</option>
+            <option>4 guests</option>
+          </select>
+        </div>
+        <div class="booking-field">
+          <label for="hero-room">Room type</label>
+          <select id="hero-room" name="category">
+            <option value="">Any room</option>
+            <option value="classic">Classic rooms</option>
+            <option value="suite">Suites</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-brass">Check availability</button>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">The house</span>
+        <h2>Built in 1932. Run the same way ever since.</h2>
+        <p class="lede" style="margin-top:24px;">Aldermere House occupies a single townhouse that has never been anything but a hotel. The same twelve rooms, the same staircase, the same view of the fig trees in the courtyard — looked after by a small staff who tend to know your name by the second morning.</p>
+        <div class="story-stats">
+          <div class="story-stat">
+            <div class="num">12</div>
+            <div class="label">Rooms &amp; suites</div>
+          </div>
+          <div class="story-stat">
+            <div class="num">1932</div>
+            <div class="label">Year built</div>
+          </div>
+          <div class="story-stat">
+            <div class="num">6</div>
+            <div class="label">Blocks to harbour</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-figure reveal"></div>
+    </div>
+  </section>
+
+  <section class="section-tight" style="border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Rooms &amp; suites</span>
+          <h2>Six rooms. No two alike.</h2>
+        </div>
+        <a href="rooms.html" class="btn">View all rooms</a>
+      </div>
+
+      <div class="room-list reveal">
+        <div class="room-entry">
+          <div class="room-num">Room<span class="room-no">14</span></div>
+          <div class="room-info">
+            <h3>The Garden Room</h3>
+            <p>A quiet corner room facing the courtyard fig trees, with original 1930s parquet and a deep reading chair.</p>
+          </div>
+          <div class="room-amenities">
+            <span>Courtyard view</span>
+            <span>Rainfall shower</span>
+            <span>24 m²</span>
+          </div>
+          <div class="room-price">
+            <span class="amount">PHP 6,800</span>
+            <span class="per">per night</span>
+          </div>
+          <a href="booking.html?room=garden-room" class="btn">Book</a>
+        </div>
+
+        <div class="room-entry">
+          <div class="room-num">Room<span class="room-no">21</span></div>
+          <div class="room-info">
+            <h3>The Library Suite</h3>
+            <p>Built around a wall of salvaged shelving from the old hotel archive, with a separate sitting area and brass reading lamps.</p>
+          </div>
+          <div class="room-amenities">
+            <span>Soaking tub</span>
+            <span>Sitting area</span>
+            <span>38 m²</span>
+          </div>
+          <div class="room-price">
+            <span class="amount">PHP 11,200</span>
+            <span class="per">per night</span>
+          </div>
+          <a href="booking.html?room=library-suite" class="btn">Book</a>
+        </div>
+
+        <div class="room-entry">
+          <div class="room-num">Room<span class="room-no">32</span></div>
+          <div class="room-info">
+            <h3>The Rooftop Loft</h3>
+            <p>Top-floor loft with exposed timber beams and a private terrace looking over the rooftops toward the bay.</p>
+          </div>
+          <div class="room-amenities">
+            <span>Private terrace</span>
+            <span>City view</span>
+            <span>46 m²</span>
+          </div>
+          <div class="room-price">
+            <span class="amount">PHP 14,500</span>
+            <span class="per">per night</span>
+          </div>
+          <a href="booking.html?room=rooftop-loft" class="btn">Book</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ribbon-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The registry</span>
+          <h2>Availability, at a glance</h2>
+          <p class="lede" style="margin-top:16px;">Each row is a room type; each column, a night. A mark means a room of that type is still open.</p>
+        </div>
+        <a href="booking.html" class="btn" style="border-color:rgba(255,253,249,0.5); color:var(--warm-white);">Book a room</a>
+      </div>
+
+      <div class="ribbon reveal">
+        <div class="ribbon-row">
+          <div>14 Jun</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div><div>28</div>
+        </div>
+        <div class="ribbon-row">
+          <div>Classic rooms</div>
+          <div class="cell-open">Open</div><div class="cell-open">Open</div><div class="cell-full">Full</div><div class="cell-open">Open</div><div class="cell-open">Open</div><div class="cell-open">Open</div><div class="cell-full">Full</div><div class="cell-open">Open</div><div class="cell-open">Open</div><div class="cell-open">Open</div><div class="cell-open">Open</div><div class="cell-full">Full</div><div class="cell-open">Open</div><div class="cell-open">Open</div>
+        </div>
+        <div class="ribbon-row">
+          <div>Suites</div>
+          <div class="cell-open">Open</div><div class="cell-full">Full</div><div class="cell-full">Full</div><div class="cell-open">Open</div><div class="cell-open">Open</div><div class="cell-full">Full</div><div class="cell-full">Full</div><div class="cell-open">Open</div><div class="cell-open">Open</div><div class="cell-full">Full</div><div class="cell-open">Open</div><div class="cell-open">Open</div><div class="cell-open">Open</div><div class="cell-open">Open</div>
+        </div>
+      </div>
+
+      <div class="ribbon-legend">
+        <span>&bull; Open — available to book</span>
+        <span>Full — fully booked</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Around the house</span>
+          <h2>What's included, every night</h2>
+        </div>
+      </div>
+      <div class="amenity-grid reveal">
+        <div class="amenity">
+          <span class="glyph">Aa</span>
+          <h3>Breakfast room</h3>
+          <p>A set breakfast served 7–10am in the ground-floor room, included with every stay.</p>
+        </div>
+        <div class="amenity">
+          <span class="glyph">Aa</span>
+          <h3>Courtyard garden</h3>
+          <p>Open to all guests from sunrise to midnight, with seating under the fig trees.</p>
+        </div>
+        <div class="amenity">
+          <span class="glyph">Aa</span>
+          <h3>Evening turn-down</h3>
+          <p>Rooms are quietly refreshed each evening, with the lamps lit and curtains drawn.</p>
+        </div>
+        <div class="amenity">
+          <span class="glyph">Aa</span>
+          <h3>Concierge desk</h3>
+          <p>Staff on hand from 6am to midnight for reservations, luggage, and local advice.</p>
+        </div>
+        <div class="amenity">
+          <span class="glyph">Aa</span>
+          <h3>Bicycle store</h3>
+          <p>Six house bicycles available to borrow for the day, free of charge.</p>
+        </div>
+        <div class="amenity">
+          <span class="glyph">Aa</span>
+          <h3>Late check-out</h3>
+          <p>Stay until 2pm at no extra cost, subject to the next booking — just ask the desk.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-top:1px solid var(--line);">
+    <div class="wrap testimonial reveal">
+      <blockquote>"We came for two nights and stayed for four. The kind of place where the staff remember how you take your coffee by the second morning."</blockquote>
+      <cite>— Guest review, Room 21, The Library Suite</cite>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">Aldermere House</div>
+          <p style="max-width:32ch; font-size:0.9rem;">A twelve-room hotel in a 1932 townhouse, six blocks from the harbour.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="rooms.html">Rooms &amp; suites</a>
+          <a href="amenities.html">Amenities</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+        <div>
+          <h4>Stay</h4>
+          <a href="booking.html">Book a room</a>
+          <a href="contact.html">Contact the desk</a>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <a href="contact.html">14 Harbour Lane</a>
+          <a href="tel:+6321234567">+63 2 1234 567</a>
+          <a href="mailto:stay@aldermerehouse.example">stay@aldermerehouse.example</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aldermere House</span>
+        <span>14 Harbour Lane &middot; Open every day</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

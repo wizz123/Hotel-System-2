@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooms &amp; Suites — Aldermere House</title>
+  <meta name="description" content="Six rooms and suites at Aldermere House, each different, from the Attic Room to the Rooftop Loft." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="index.html" class="brand"><span class="mark">Aldermere</span> House</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html" class="current">Rooms &amp; suites</a>
+        <a href="amenities.html">Amenities</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="booking.html" class="nav-cta">Book a stay</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="wrap">
+      <span class="eyebrow">Twelve rooms in total &middot; six shown here</span>
+      <h1>Rooms &amp; suites</h1>
+      <p class="lede" style="margin-top:16px;">Every room at Aldermere House keeps its original layout — no two are the same size or shape. Rates include breakfast and evening turn-down.</p>
+    </div>
+  </div>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="filter-bar" role="group" aria-label="Filter rooms by type">
+        <button class="filter-chip active" data-filter="all">All rooms</button>
+        <button class="filter-chip" data-filter="classic">Classic rooms</button>
+        <button class="filter-chip" data-filter="suite">Suites</button>
+      </div>
+
+      <div class="room-list" id="room-list"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">Aldermere House</div>
+          <p style="max-width:32ch; font-size:0.9rem;">A twelve-room hotel in a 1932 townhouse, six blocks from the harbour.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="rooms.html">Rooms &amp; suites</a>
+          <a href="amenities.html">Amenities</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+        <div>
+          <h4>Stay</h4>
+          <a href="booking.html">Book a room</a>
+          <a href="contact.html">Contact the desk</a>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <a href="contact.html">14 Harbour Lane</a>
+          <a href="tel:+6321234567">+63 2 1234 567</a>
+          <a href="mailto:stay@aldermerehouse.example">stay@aldermerehouse.example</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aldermere House</span>
+        <span>14 Harbour Lane &middot; Open every day</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/rooms-data.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    const listEl = document.getElementById('room-list');
+    const chips = document.querySelectorAll('.filter-chip');
+
+    function renderRooms(filter) {
+      const rooms = ALDERMERE_ROOMS.filter(r => filter === 'all' || r.category === filter);
+      listEl.innerHTML = rooms.map(r => `
+        <div class="room-entry reveal in">
+          <div class="room-num">Room<span class="room-no">${r.number}</span></div>
+          <div class="room-info">
+            <h3>${r.name}</h3>
+            <p>${r.description}</p>
+          </div>
+          <div class="room-amenities">
+            <span>${r.size}</span>
+            <span>${r.bed}</span>
+            <span>Sleeps ${r.occupancy}</span>
+            ${r.amenities.slice(0,2).map(a => `<span>${a}</span>`).join('')}
+          </div>
+          <div class="room-price">
+            <span class="amount">${aldermereFormatPrice(r.price)}</span>
+            <span class="per">per night</span>
+          </div>
+          <a href="booking.html?room=${r.id}" class="btn">Book</a>
+        </div>
+      `).join('');
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderRooms(chip.dataset.filter);
+      });
+    });
+
+    renderRooms('all');
+  </script>
+</body>
+</html>
